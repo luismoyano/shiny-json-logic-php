@@ -26,7 +26,7 @@ class MissingSome extends Missing
 
         $missing = [];
         foreach ($keys as $key) {
-            if (!self::isPresent($currentData, $key)) {
+            if (!Arr::hasPath($currentData, $key)) {
                 $missing[] = $key;
             }
         }

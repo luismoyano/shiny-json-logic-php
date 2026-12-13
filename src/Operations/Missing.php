@@ -27,26 +27,10 @@ class Missing extends AbstractOperation
 
         $missing = [];
         foreach ($keys as $key) {
-            if (!self::isPresent($currentData, $key)) {
+            if (!Arr::hasPath($currentData, $key)) {
                 $missing[] = $key;
             }
         }
         return $missing;
-    }
-
-    /**
-     * Walks a dotted path ("user.address.city", "items.0") through the data.
-     * A key counts as present when it exists, whatever its value.
-     */
-    protected static function isPresent(array $data, string $key): bool
-    {
-        $current = $data;
-        foreach (explode('.', $key) as $segment) {
-            if (!is_array($current) || !array_key_exists($segment, $current)) {
-                return false;
-            }
-            $current = $current[$segment];
-        }
-        return true;
     }
 }
