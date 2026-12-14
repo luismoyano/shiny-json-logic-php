@@ -1,7 +1,7 @@
 # Changelog
 
 All notable changes to this project will be documented in this file.
-## [Unreleased]
+## [0.1.2] - 2026-12-14
 ### Fixed
 - `missing` no longer reports keys that hold an object or an array (`"user"`, `"tags"`) as missing.
 - `missing_some` counts dotted keys (`"user.name"`) as present; it only checked top-level keys.
