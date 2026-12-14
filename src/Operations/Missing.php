@@ -25,23 +25,12 @@ class Missing extends AbstractOperation
             return $keys;
         }
 
-        $dataKeys = self::deepKeys($currentData);
-        return array_values(array_diff($keys, $dataKeys));
-    }
-
-    protected static function deepKeys(array $hash): array
-    {
-        $result = [];
-        foreach ($hash as $key => $value) {
-            $subKeys = is_array($value) ? self::deepKeys($value) : [];
-            if (empty($subKeys)) {
-                $result[] = (string)$key;
-            } else {
-                foreach ($subKeys as $sub) {
-                    $result[] = $key . '.' . $sub;
-                }
+        $missing = [];
+        foreach ($keys as $key) {
+            if (!Arr::hasPath($currentData, $key)) {
+                $missing[] = $key;
             }
         }
-        return $result;
+        return $missing;
     }
 }
